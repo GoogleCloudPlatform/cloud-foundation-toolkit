@@ -87,14 +87,16 @@
       ],
       "matchFileNames": ["**/test/**"],
       "groupName": "go modules and/or dev-tools",
-      "groupSlug": "go-modules-andor-dev-tools"
+      "groupSlug": "go-modules-andor-dev-tools",
+      "separateMajorMinor": false
     },
     {
       "matchManagers": ["custom.regex"],
       "matchDepNames": ["cft/developer-tools"],
       "minimumReleaseAge": null,
       "groupName": "go modules and/or dev-tools",
-      "groupSlug": "go-modules-andor-dev-tools"
+      "groupSlug": "go-modules-andor-dev-tools",
+      "separateMajorMinor": false
     },
     {
       "matchManagers": ["terraform"],
