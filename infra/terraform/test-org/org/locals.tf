@@ -1112,7 +1112,7 @@ locals {
       name        = "terraform-google-dataproc"
       org         = "GoogleCloudPlatform"
       description = "Create and manage Google Cloud Dataproc resources"
-      maintainers = setunion(["Ayushi001"], local.adc_common_admins)
+      maintainers = setunion(["ayushi001"], local.adc_common_admins)
       lint_env = {
         ENABLE_BPMETADATA = "1"
       }
