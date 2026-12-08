@@ -236,6 +236,9 @@ locals {
       description = "Creates one or more Google Secret Manager secrets and manages basic permissions for them"
       maintainers = local.adc_common_admins
       topics      = "gcp,kms,pubsub,terraform-module,${local.common_topics.security}"
+      lint_env = {
+        ENABLE_BPMETADATA = "1"
+      }
     },
     {
       name        = "terraform-google-address"
@@ -243,6 +246,9 @@ locals {
       description = "Manages Google Cloud IP addresses"
       maintainers = local.adc_common_admins
       topics      = local.common_topics.net
+      lint_env = {
+        ENABLE_BPMETADATA = "1"
+      }
     },
     {
       name        = "terraform-google-bastion-host"
@@ -280,6 +286,9 @@ locals {
       description = "Creates and manages Cloud DNS public or private zones and their records"
       topics      = local.common_topics.net
       maintainers = concat(["imrannayer"], local.adc_common_admins)
+      lint_env = {
+        ENABLE_BPMETADATA = "1"
+      }
     },
     {
       name        = "terraform-google-cloud-nat"
@@ -287,6 +296,9 @@ locals {
       description = "Creates and configures Cloud NAT"
       topics      = local.common_topics.net
       maintainers = setunion(["imrannayer"], local.adc_common_admins)
+      lint_env = {
+        ENABLE_BPMETADATA = "1"
+      }
     },
     {
       name        = "terraform-google-cloud-operations"
@@ -302,6 +314,9 @@ locals {
       description = "Manages a Cloud Router on Google Cloud"
       topics      = local.common_topics.net
       maintainers = concat(["imrannayer"], local.adc_common_admins)
+      lint_env = {
+        ENABLE_BPMETADATA = "1"
+      }
     },
     {
       name        = "terraform-google-cloud-storage"
@@ -411,6 +426,9 @@ locals {
       description = "Allows managing a keyring, zero or more keys in the keyring, and IAM role bindings on individual keys"
       maintainers = setunion(["imrannayer"], local.adc_common_admins)
       topics      = local.common_topics.security
+      lint_env = {
+        ENABLE_BPMETADATA = "1"
+      }
     },
     {
       name        = "terraform-google-lb"
@@ -435,6 +453,9 @@ locals {
       description = "Creates an internal load balancer for Compute Engine by using forwarding rules"
       topics      = local.common_topics.net
       maintainers = setunion(["imrannayer"], local.adc_common_admins)
+      lint_env = {
+        ENABLE_BPMETADATA = "1"
+      }
     },
     {
       name        = "terraform-google-log-export"
@@ -629,6 +650,9 @@ locals {
       description = "Manage Workflows with optional Scheduler or Event Arc triggers"
       maintainers = setunion(["anaik91"], local.adc_common_admins)
       topics      = join(",", [local.common_topics.serverless, local.common_topics.devtools])
+      lint_env = {
+        ENABLE_BPMETADATA = "1"
+      }
     },
     {
       name        = "terraform-google-vertex-ai"
@@ -636,6 +660,9 @@ locals {
       description = "Deploy Vertex AI resources"
       maintainers = concat(["imrannayer"], local.adc_common_admins)
       topics      = join(",", [local.common_topics.compute])
+      lint_env = {
+        ENABLE_BPMETADATA = "1"
+      }
     },
     {
       name        = "terraform-google-cloud-armor"
@@ -905,6 +932,9 @@ locals {
       description = "Create and manage Artifact Registry repositories"
       maintainers = ["prabhu34"]
       topics      = join(",", [local.common_topics.containers, local.common_topics.devtools])
+      lint_env = {
+        ENABLE_BPMETADATA = "1"
+      }
     },
     {
       name        = "terraform-google-bigtable"
@@ -922,6 +952,9 @@ locals {
       description = "Create and manage Secure Web Proxy on GCP for secured egress web traffic"
       maintainers = setunion(["maitreya-source"], local.adc_common_admins)
       topics      = join(",", [local.common_topics.security, local.common_topics.net])
+      lint_env = {
+        ENABLE_BPMETADATA = "1"
+      }
     },
     {
       name            = "terraform-cloud-client-api"
