@@ -1146,6 +1146,7 @@ locals {
       org         = "GoogleCloudPlatform"
       description = "Create and manage Google Cloud Dataproc resources"
       maintainers = setunion(["ayushi001"], local.adc_common_admins)
+      topics      = local.common_topics.da
       lint_env = {
         ENABLE_BPMETADATA = "1"
       }
