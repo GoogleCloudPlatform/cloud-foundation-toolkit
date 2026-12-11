@@ -81,6 +81,8 @@ func Test_findSubModules(t *testing.T) {
 			[]LocalTerraformModule{
 				{"bar-module", filepath.Join(getAbsPathHelper("testdata/example-module-with-submodules/modules"), "bar-module"), "terraform-google-modules/example-module-with-submodules/google//modules/bar-module"},
 				{"foo-module", filepath.Join(getAbsPathHelper("testdata/example-module-with-submodules/modules"), "foo-module"), "terraform-google-modules/example-module-with-submodules/google//modules/foo-module"},
+				{"group", filepath.Join(getAbsPathHelper("testdata/example-module-with-submodules/modules"), "group"), "terraform-google-modules/example-module-with-submodules/google//modules/group"},
+				{"group/nested-module", filepath.Join(getAbsPathHelper("testdata/example-module-with-submodules/modules"), "group", "nested-module"), "terraform-google-modules/example-module-with-submodules/google//modules/group/nested-module"},
 			}},
 	}
 	for _, tt := range tests {
@@ -116,6 +118,12 @@ func Test_processFile(t *testing.T) {
 			modules:           testModules("example-module-with-submodules"),
 			exampleRemotePath: "example-module-with-submodules/examples/example-two/main.tf",
 			exampleLocalPath:  "example-module-with-submodules/examples/example-two/main.tf.local",
+		},
+		{
+			name:              "nested-submodule",
+			modules:           testModules("example-module-with-submodules"),
+			exampleRemotePath: "example-module-with-submodules/examples/example-three/main.tf",
+			exampleLocalPath:  "example-module-with-submodules/examples/example-three/main.tf.local",
 		},
 	}
 	for _, tt := range tests {
