@@ -14,9 +14,9 @@
 
 SHELL := /usr/bin/env bash # Make will use bash instead of sh
 # Updated by Update Tooling Workflow
-TERRAFORM_VERSION := 1.17.2
+TERRAFORM_VERSION := 1.17.3
 # Updated by Update Tooling Workflow
-CLOUD_SDK_VERSION := 594.0.0
+CLOUD_SDK_VERSION := 595.0.0
 GSUITE_PROVIDER_VERSION := 0.1.22
 # Updated by Update Tooling Workflow
 TERRAFORM_DOCS_VERSION := 0.25.1
@@ -28,7 +28,7 @@ PACKER_VERSION := 1.10.3
 SHELLCHECK_VERSION := 0.10.0
 HADOLINT_VERSION := 2.12.0
 # Updated by Update Tooling Workflow
-TERRAGRUNT_VERSION := 1.2.2
+TERRAGRUNT_VERSION := 1.2.4
 # Updated by Update Tooling Workflow
 KUSTOMIZE_VERSION := 5.8.3
 # Updated by Update Tooling Workflow
@@ -50,7 +50,7 @@ TFLINT_BP_PLUGIN_VERSION := 0.2.15
 
 # For developer-tools-krm
 # Updated by Update Tooling Workflow
-GOLANGCI_VERSION := 2.15.0
+GOLANGCI_VERSION := 2.16.0
 ASMCLI_VERSION := 1.15
 KIND_VERSION := 0.18.0
 # Updated by Update Tooling Workflow
@@ -59,7 +59,7 @@ OPA_VERSION := 0.52.0
 # Updated by Update Tooling Workflow
 GCRANE_VERSION := 0.22.1
 
-DOCKER_TAG_VERSION_DEVELOPER_TOOLS := 1.29.1
+DOCKER_TAG_VERSION_DEVELOPER_TOOLS := 1.29.2
 DOCKER_TAG_MAJOR_VERSION_DEVELOPER_TOOLS := $(firstword $(subst ., , $(DOCKER_TAG_VERSION_DEVELOPER_TOOLS)))
 DOCKER_TAG_MINOR_VERSION_DEVELOPER_TOOLS := $(shell echo "${DOCKER_TAG_VERSION_DEVELOPER_TOOLS}" | awk -F. '{print $$1"."$$2}')
 
