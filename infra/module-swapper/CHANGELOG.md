@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.22](https://github.com/GoogleCloudPlatform/cloud-foundation-toolkit/compare/infra/module-swapper/v0.4.21...infra/module-swapper/v0.4.22) (2026-12-11)
+
+
+### Bug Fixes
+
+* **deps:** update infra/module-swapper deps ([#3536](https://github.com/GoogleCloudPlatform/cloud-foundation-toolkit/issues/3536)) ([e2204a8](https://github.com/GoogleCloudPlatform/cloud-foundation-toolkit/commit/e2204a83d45b51153bc16878bf520ee3c5c7e2ce))
+
 ## [0.4.21](https://github.com/GoogleCloudPlatform/cloud-foundation-toolkit/compare/infra/module-swapper/v0.4.20...infra/module-swapper/v0.4.21) (2026-11-19)
 
 
