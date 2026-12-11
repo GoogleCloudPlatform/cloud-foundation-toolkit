@@ -42,8 +42,6 @@ locals {
     "genai-knowledge-base"       = "terraform-genai-knowledge-base"
     "secured-notebook"           = "notebooks-blueprint-security"
     "sdw-onprem-ingest"          = "terraform-google-secured-data-warehouse-onprem-ingest"
-    "pubsub-golang-app"          = "terraform-pubsub-integration-golang"
-    "pubsub-java-app"            = "terraform-pubsub-integration-java"
     "genai-rag"                  = "terraform-genai-rag"
     "cloud-client-api"           = "terraform-cloud-client-api"
     "dataanalytics-eventdriven"  = "terraform-dataanalytics-eventdriven"
