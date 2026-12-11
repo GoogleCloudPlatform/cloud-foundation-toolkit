@@ -1,0 +1,13 @@
+module "test-nested-submodule" {
+  source = "../../modules/group/nested-module"
+  # [restore-marker]   version = "~> 3.2.0"
+
+  project_id = var.project_id # Replace this with your project ID in quotes
+}
+
+module "test-submodule-2" {
+  source = "../../modules/foo-module"
+  # [restore-marker]   version = "~> 3.2.0"
+
+  project_id = var.project_id # Replace this with your project ID in quotes
+}
