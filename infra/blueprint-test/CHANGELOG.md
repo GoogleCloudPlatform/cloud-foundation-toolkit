@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.18.2](https://github.com/GoogleCloudPlatform/cloud-foundation-toolkit/compare/infra/blueprint-test/v0.18.1...infra/blueprint-test/v0.18.2) (2026-12-11)
+
+
+### Bug Fixes
+
+* **deps:** update infra/blueprint-test deps ([#3549](https://github.com/GoogleCloudPlatform/cloud-foundation-toolkit/issues/3549)) ([67e47e6](https://github.com/GoogleCloudPlatform/cloud-foundation-toolkit/commit/67e47e66c591e7c98e9e98783db4ab68b7bcf3fc))
+* **deps:** update infra/blueprint-test security deps [security] ([#3510](https://github.com/GoogleCloudPlatform/cloud-foundation-toolkit/issues/3510)) ([e9740cc](https://github.com/GoogleCloudPlatform/cloud-foundation-toolkit/commit/e9740ccdfc297de0705766c0ba41cd684ed948fd))
+
 ## [0.18.1](https://github.com/GoogleCloudPlatform/cloud-foundation-toolkit/compare/infra/blueprint-test/v0.18.0...infra/blueprint-test/v0.18.1) (2026-11-19)
 
 
