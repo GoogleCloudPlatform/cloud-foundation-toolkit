@@ -48,6 +48,7 @@ locals {
     "cloud-client-api"           = "terraform-cloud-client-api"
     "dataanalytics-eventdriven"  = "terraform-dataanalytics-eventdriven"
     "kms-solutions"              = "kms-solutions"
+    "cas"                        = "terraform-google-certificate-authority-service"
   }
   # example foundation has custom test modes
   example_foundation                = { "terraform-example-foundation" = data.terraform_remote_state.org.outputs.ci_repos_folders["example-foundation"] }
