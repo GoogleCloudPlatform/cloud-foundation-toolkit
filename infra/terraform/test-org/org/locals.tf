@@ -863,22 +863,6 @@ locals {
       }
     },
     {
-      name            = "terraform-pubsub-integration-golang"
-      org             = "GoogleCloudPlatform"
-      short_name      = "pubsub-golang-app"
-      maintainers     = ["Shabirmean", "Mukamik"]
-      groups          = ["dee-platform-ops", local.jss_common_group]
-      enable_periodic = true
-    },
-    {
-      name            = "terraform-pubsub-integration-java"
-      org             = "GoogleCloudPlatform"
-      short_name      = "pubsub-java-app"
-      maintainers     = ["Shabirmean", "Mukamik"]
-      groups          = ["dee-platform-ops", local.jss_common_group]
-      enable_periodic = true
-    },
-    {
       name        = "terraform-google-backup-dr"
       org         = "GoogleCloudPlatform"
       short_name  = "backup-dr"
