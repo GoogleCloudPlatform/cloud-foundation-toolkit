@@ -50,9 +50,13 @@ locals {
     "roles/resourcemanager.folderEditor" : ["serviceAccount:${local.project_cleaner}"],
     "roles/serviceusage.serviceUsageAdmin" : ["serviceAccount:${local.project_cleaner}"],
     "roles/accesscontextmanager.policyReader" : ["group:${local.cft_ci_group}"],
+    "roles/accesscontextmanager.policyEditor" : ["serviceAccount:${local.project_cleaner}"],
     "roles/assuredworkloads.admin" : ["group:${local.cft_ci_group}"],
+    "roles/cloudasset.owner" : ["serviceAccount:${local.project_cleaner}"],
     "roles/iam.denyAdmin" : ["group:${local.cft_ci_group}"],
-    "roles/resourcemanager.tagAdmin" : ["group:${local.cft_ci_group}"],
+    "roles/logging.configWriter" : ["serviceAccount:${local.project_cleaner}"],
+    "roles/resourcemanager.tagAdmin" : ["group:${local.cft_ci_group}", "serviceAccount:${local.project_cleaner}"],
+    "roles/securitycenter.notificationConfigEditor" : ["serviceAccount:${local.project_cleaner}"],
   }
 
   billing_policy = {
