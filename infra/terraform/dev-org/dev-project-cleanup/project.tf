@@ -39,6 +39,23 @@ module "project" {
     "storage-api.googleapis.com",
     "serviceusage.googleapis.com",
     "storage-component.googleapis.com",
-    "appengine.googleapis.com"
+    "appengine.googleapis.com",
+    "artifactregistry.googleapis.com",
+    "compute.googleapis.com",
+    "logging.googleapis.com",
+    "run.googleapis.com",
+    "eventarc.googleapis.com",
+  ]
+
+  activate_api_identities = [
+    {
+      api   = "eventarc.googleapis.com"
+      roles = ["roles/eventarc.serviceAgent"]
+    },
+    # Required for authenticated Pub/Sub push on projects created on or before 2021-04-08.
+    {
+      api   = "pubsub.googleapis.com"
+      roles = ["roles/iam.serviceAccountTokenCreator"]
+    },
   ]
 }
