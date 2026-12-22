@@ -36,6 +36,19 @@ module "cft-manager-project" {
     "storage-component.googleapis.com",
     "appengine.googleapis.com",
     "securitycenter.googleapis.com",
-    "cloudasset.googleapis.com"
+    "cloudasset.googleapis.com",
+    "artifactregistry.googleapis.com",
+    "compute.googleapis.com",
+    "logging.googleapis.com",
+    "run.googleapis.com",
+    "eventarc.googleapis.com",
+    "accesscontextmanager.googleapis.com",
+  ]
+
+  activate_api_identities = [
+    {
+      api   = "eventarc.googleapis.com"
+      roles = ["roles/eventarc.serviceAgent"]
+    },
   ]
 }

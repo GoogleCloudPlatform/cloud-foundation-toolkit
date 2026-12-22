@@ -16,7 +16,7 @@
 
 locals {
   org_id          = "684124036889"
-  billing_account = "01B29E-828C10-4D001A"
+  billing_account = "0189FA-E139FD-136A58"
   cleanup_folder  = "690527133635" // cft-infra-dev
   exclude_labels  = { "cft-ci" = "permanent" }
   region          = "us-central1"
