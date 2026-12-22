@@ -2,6 +2,7 @@ package cmd
 
 import (
 	"fmt"
+	"io/fs"
 	"log"
 	"os"
 	"path/filepath"
@@ -92,7 +93,10 @@ func getModuleNameRegistry(dir string) (string, string, error) {
 	return moduleName, org, nil
 }
 
-// findSubModules generates slice of LocalTerraformModule for submodules
+// findSubModules generates slice of LocalTerraformModule for submodules.
+// Every directory directly under path is a submodule. Deeper directories are
+// submodules too when they contain Terraform files, so nested submodules such as
+// //modules/foundation/network can be swapped as well.
 func findSubModules(path, rootModuleFQN string) []LocalTerraformModule {
 	var subModules = make([]LocalTerraformModule, 0)
 	// if no modules dir, return empty slice
@@ -100,20 +104,43 @@ func findSubModules(path, rootModuleFQN string) []LocalTerraformModule {
 		log.Print("No submodules found")
 		return subModules
 	}
-	files, err := os.ReadDir(path)
-	if err != nil {
-		log.Fatalf("Error finding submodules: %v", err)
-	}
 	absPath, err := filepath.Abs(path)
 	if err != nil {
 		log.Fatalf("Error finding submodule absolute path: %v", err)
 	}
-	for _, f := range files {
-		if f.IsDir() {
-			subModules = append(subModules, LocalTerraformModule{f.Name(), filepath.Join(absPath, f.Name()), fmt.Sprintf("%s//modules/%s", rootModuleFQN, f.Name())})
+	err = filepath.WalkDir(absPath, func(p string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return err
 		}
+		if !d.IsDir() || p == absPath {
+			return nil
+		}
+		// skip hidden directories such as .terraform
+		if strings.HasPrefix(d.Name(), ".") {
+			return filepath.SkipDir
+		}
+		rel, err := filepath.Rel(absPath, p)
+		if err != nil {
+			return err
+		}
+		nested := strings.Contains(rel, string(filepath.Separator))
+		if nested && !hasTFFiles(p) {
+			return nil
+		}
+		name := filepath.ToSlash(rel)
+		subModules = append(subModules, LocalTerraformModule{name, p, fmt.Sprintf("%s//modules/%s", rootModuleFQN, name)})
+		return nil
+	})
+	if err != nil {
+		log.Fatalf("Error finding submodules: %v", err)
 	}
 	return subModules
+}
+
+// hasTFFiles reports whether dir directly contains a Terraform file.
+func hasTFFiles(dir string) bool {
+	matches, err := filepath.Glob(filepath.Join(dir, terraformExtension))
+	return err == nil && len(matches) > 0
 }
 
 // restoreModules restores old config as marked by restoreMarker
@@ -248,12 +275,16 @@ func commentVersions(f []byte) []byte {
 	strFile := string(f)
 	lines := strings.Split(strFile, linebreak)
 	for _, localModule := range localModules {
+		// Match the quoted source exactly, so a module whose FQN is a prefix of
+		// another (//modules/foundation vs //modules/foundation/network) does
+		// not comment out the version of a module it does not swap.
+		quotedFQN := fmt.Sprintf("%q", localModule.ModuleFQN)
 		// check if current file has module/submodules references that should be swapped
-		if !strings.Contains(strFile, localModule.ModuleFQN) {
+		if !strings.Contains(strFile, quotedFQN) {
 			continue
 		}
 		for i, line := range lines {
-			if !strings.Contains(line, localModule.ModuleFQN) {
+			if !strings.Contains(line, quotedFQN) {
 				continue
 			}
 			if i < len(lines)-1 && strings.Contains(lines[i+1], "version") && !strings.Contains(lines[i+1], restoreMarker) {
