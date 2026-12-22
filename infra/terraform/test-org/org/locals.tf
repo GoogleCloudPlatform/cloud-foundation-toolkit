@@ -1083,6 +1083,7 @@ locals {
     },
     {
       name        = "terraform-google-certificate-authority-service"
+      short_name  = "cas"
       org         = "GoogleCloudPlatform"
       description = "Create and manage Google Cloud Certificate Authority Service resources"
       maintainers = concat(["Daisyprakash"], local.adc_common_admins)
